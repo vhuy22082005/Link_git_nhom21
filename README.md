@@ -14,6 +14,7 @@ Xây dựng ứng dụng Gamification khuyến khích sinh viên tham gia hoạt
 
 ### 👨‍💻 5. Thành viên
 - Nguyễn Doãn Vinh Huy
+- Phạm Thị Nhật Kiều
 
 ### 📝 6. Mô tả đề tài
 Campus Quest là ứng dụng di động dành cho sinh viên nhằm tạo động lực và thúc đẩy tinh thần chủ động tham gia các hoạt động học tập, phong trào, câu lạc bộ và hội thảo chuyên đề trong nhà trường.
