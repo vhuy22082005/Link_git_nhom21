@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Primary Theme Colors -->
+    <color name="primary">#1A56DB</color>
+    <color name="primary_light">#EBF2FE</color>
+    <color name="primary_dark">#0E3EAA</color>
+    <color name="background">#F4F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="divider_color">#E8EEF5</color>
+    
+    <!-- Pill & Badge Palette -->
+    <color name="badge_blue_bg">#E8F0FE</color>
+    <color name="badge_blue_text">#1A56DB</color>
+    <color name="badge_amber_bg">#FEF3C7</color>
+    <color name="badge_amber_text">#B45309</color>
+    <color name="badge_green_bg">#DCFCE7</color>
+    <color name="badge_green_text">#15803D</color>
+    <color name="badge_red_bg">#FEE2E2</color>
+    <color name="badge_red_text">#B91C1C</color>
+    <color name="badge_purple_bg">#EDE9FE</color>
+    <color name="badge_purple_text">#6D28D9</color>
+    <color name="badge_teal_bg">#CCFBF1</color>
+    <color name="badge_teal_text">#0F766E</color>
+    
+    <!-- Special UI Elements -->
+    <color name="rank_banner_bg">#0E44B5</color>
+    <color name="primary_navy">#0B3A9B</color>
+    <color name="orange">#F59E0B</color>
+    <color name="orange_dark">#D97706</color>
+    <color name="red_alert">#DC2626</color>
+    <color name="tag_bg_light_gray">#F1F5F9</color>
+    <color name="tag_text_gray">#475569</color>
+    <color name="rank_gold">#EAB308</color>
+    <color name="rank_silver">#94A3B8</color>
+    <color name="rank_bronze">#D97706</color>
+    <color name="tab_bg">#EDF2F7</color>
+</resources>

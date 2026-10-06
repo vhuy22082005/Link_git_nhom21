@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppHoạtĐộngSinhViên">
+
+        <!-- Màn hình chính: Trang Nhiệm vụ  -->
+        <activity
+            android:name=".ManHinhNhiemVuActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Màn hình Cá nhân / Thành tích  -->
+        <activity
+            android:name=".ManHinhCaNhanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Chi tiết nhiệm vụ -->
+        <activity
+            android:name=".ManHinhChiTietNhiemVuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Đổi quà  -->
+        <activity
+            android:name=".ManHinhDoiQuaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Xác nhận đổi quà  -->
+        <activity
+            android:name=".ManHinhXacNhanDoiQuaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Đổi quà thành công  -->
+        <activity
+            android:name=".ManHinhDoiQuaThanhCongActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Tổng quan BCN Khoa -->
+        <activity
+            android:name=".ManHinhTongQuanKhoaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize">
+        </activity>
+
+        <!-- Màn hình Duyệt Minh Chứng Sinh Viên -->
+        <activity
+            android:name=".ManHinhDuyetMinhChungActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Sự kiện (sinh viên) -->
+        <activity
+            android:name=".ManHinhSuKienActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Tạo Nhiệm Vụ Mới (BCN Khoa) -->
+        <activity
+            android:name=".ManHinhTaoNhiemVuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Sinh Viên Khoa / Bảng xếp hạng -->
+        <activity
+            android:name=".ManHinhSinhVienKhoaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Nộp Minh Chứng -->
+        <activity
+            android:name=".ManHinhNopMinhChungActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Nộp Minh Chứng Thành Công -->
+        <activity
+            android:name=".ManHinhNopMinhChungThanhCongActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Duyệt Minh Chứng Thành Công -->
+        <activity
+            android:name=".ManHinhDuyetMinhChungThanhCongActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>
