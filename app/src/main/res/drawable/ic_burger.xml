@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+    <!-- Bun Top -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M15,26 C15,16 45,16 45,26 Z" />
+    <!-- Sesame seeds -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M24,20 h2 v2 h-2 z M34,20 h2 v2 h-2 z M29,17 h2 v2 h-2 z" />
+    <!-- Lettuce -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M12,28 C15,25 21,30 27,27 C33,30 39,25 48,28 L48,31 L12,31 Z" />
+    <!-- Patty -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M14,32 C14,31 46,31 46,32 L46,37 C46,38 14,38 14,37 Z" />
+    <!-- Bun Bottom -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M15,39 L45,39 C45,45 15,45 15,39 Z" />
+</vector>
