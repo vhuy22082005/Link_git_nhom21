@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="96dp"
+    android:layout_height="96dp"
+    android:layout_marginEnd="10dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivHinhAnh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_user_avatar"
+        app:shapeAppearanceOverlay="@style/RoundedCornerImageView" />
+
+    <ImageView
+        android:id="@+id/btnXoaAnh"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:background="#1A56DB"
+        android:padding="4dp"
+        android:src="@drawable/ic_close_circle"
+        app:tint="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/tvGhiChuAnh"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#80000000"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="3dp"
+        android:text="Hội trường C1"
+        android:textColor="#FFFFFF"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+</FrameLayout>
