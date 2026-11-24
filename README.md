@@ -1,4 +1,4 @@
-# 📱 ỨNG DỤNG CAMPUS QUEST
+﻿# 📱 ỨNG DỤNG CAMPUS QUEST
 
 ### 🎓 1. Lớp học phần
 Lớp học phần: 126LTDD02
@@ -45,3 +45,23 @@ Khác với các ứng dụng quản lý thông thường chỉ dừng lại ở
 - 🤖 IDE: Android Studio
 - 🎨 Thiết kế giao diện: Figma
 - 📱 Nền tảng: Android
+
+
+## Cấu trúc phân hệ
+1. **Phân hệ Sinh viên:** Đăng nhập/Đăng ký, Nhiệm vụ & Điểm danh XP, Chi tiết nhiệm vụ, Sự kiện, Nộp minh chứng, Đổi quà & Voucher QR, Lịch sử hoạt động/đổi quà, Trang cá nhân & Bảng xếp hạng.
+2. **Phân hệ Chủ nhiệm Khoa:** Đăng nhập/Đăng ký Khoa, Tổng quan Khoa, Quản lý & Thiết lập nhiệm vụ mới (nhập XP & ĐRL động), Duyệt minh chứng sinh viên, Bảng xếp hạng Khoa & Xuất thống kê Top 3 Excel.
+
+## Hướng dẫn cài đặt & chạy dự án
+1. Clone repository:
+   ```bash
+   git clone https://github.com/vhuy22082005/Link_git_nhom21.git
+   ```
+2. Mở thư mục dự án bằng **Android Studio**.
+3. Chờ Gradle Sync hoàn tất.
+4. Chọn máy ảo Android (Android Emulator API 30+) hoặc thiết bị thật và bấm **Run (`Shift + F10`)**.
+
+## Tài liệu đính kèm (`docs/`)
+- `docs/Bang_phan_cong_nhiem_vu_Nhom_21.docx` — Bảng phân công nhiệm vụ & kế hoạch thực hiện
+- `docs/Thiet_ke_phac_thao_Figma.md` — Phác thảo giao diện & link Figma
+- `docs/TestCase_Campus_Quest.md` — Kịch bản kiểm thử toàn bộ 2 phân hệ
+- `docs/Bao cao Campus Quest.docx` — Báo cáo đồ án hoàn chỉnh
