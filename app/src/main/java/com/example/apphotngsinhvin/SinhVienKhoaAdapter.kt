@@ -42,6 +42,13 @@ class SinhVienKhoaAdapter(
         b.tvStudentXP.text = "${sv.xp} XP"
         b.tvStudentDRL.text = "${sv.drl} ĐRL"
 
+        when (sv.name) {
+            "Lê Minh Triết" -> b.ivAvatar.setImageResource(R.drawable.img_avatar_nam_sinh_vien_1)
+            "Trần Phương Uyên" -> b.ivAvatar.setImageResource(R.drawable.img_avatar_nu_sinh_vien)
+            "Đỗ Hoàng Nam" -> b.ivAvatar.setImageResource(R.drawable.img_avatar_nam_sinh_vien_2)
+            else -> b.ivAvatar.setImageResource(R.drawable.img_user_avatar)
+        }
+
         if (position % 2 == 0) {
             b.btnCongDiem.setBackgroundColor(Color.parseColor("#D97706"))
             b.btnCongDiem.setTextColor(Color.WHITE)
