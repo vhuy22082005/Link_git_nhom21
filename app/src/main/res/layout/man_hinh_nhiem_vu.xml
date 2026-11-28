@@ -512,7 +512,7 @@
                                 android:textColor="#0F172A"
                                 android:textSize="11sp"
                                 android:textStyle="bold"
-                                tools:text="Trần P. Uyên" />
+                                tools:text="Trần Phương Uyên" />
 
                             <TextView
                                 android:id="@+id/tvTop2XP"
