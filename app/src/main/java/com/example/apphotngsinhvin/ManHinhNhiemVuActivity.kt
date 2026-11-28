@@ -104,14 +104,17 @@ class ManHinhNhiemVuActivity : AppCompatActivity() {
                     1 -> {
                         b.tvTop1Name.text = name
                         b.tvTop1XP.text = "$xp XP"
+                        b.ivTop1Avatar.setImageResource(R.drawable.img_avatar_nam_sinh_vien_1)
                     }
                     2 -> {
                         b.tvTop2Name.text = name
                         b.tvTop2XP.text = "$xp XP"
+                        b.ivTop2Avatar.setImageResource(R.drawable.img_avatar_nu_sinh_vien)
                     }
                     3 -> {
                         b.tvTop3Name.text = name
                         b.tvTop3XP.text = "$xp XP"
+                        b.ivTop3Avatar.setImageResource(R.drawable.img_avatar_nam_sinh_vien_2)
                     }
                 }
                 topRank++
