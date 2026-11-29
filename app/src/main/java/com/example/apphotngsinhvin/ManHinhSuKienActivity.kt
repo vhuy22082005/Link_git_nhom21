@@ -74,13 +74,19 @@ class ManHinhSuKienActivity : AppCompatActivity() {
             questCursor.close()
             db.close()
 
+            val moChiTietNhiemVu = { sk: SuKien ->
+                val intent = Intent(this, ManHinhChiTietNhiemVuActivity::class.java)
+                intent.putExtra("TEN_QUEST", sk.title)
+                startActivity(intent)
+            }
+
             b.rvSuKien.adapter = SuKienAdapter(
                 dsSuKien,
                 onItemClick = { sk ->
-                    Toast.makeText(this, "Xem: ${sk.title}", Toast.LENGTH_SHORT).show()
+                    moChiTietNhiemVu(sk)
                 },
                 onBtnClick = { sk ->
-                    Toast.makeText(this, "${sk.btnText}: ${sk.title}", Toast.LENGTH_SHORT).show()
+                    moChiTietNhiemVu(sk)
                 }
             )
         } catch (e: Exception) {
