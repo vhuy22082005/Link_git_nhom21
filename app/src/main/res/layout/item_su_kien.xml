@@ -124,6 +124,9 @@
             android:layout_height="42dp"
             android:layout_marginTop="12dp"
             android:background="#1A56DB"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
             android:orientation="horizontal">
 
