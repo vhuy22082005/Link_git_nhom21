@@ -49,9 +49,14 @@ class ManHinhNopMinhChungActivity : AppCompatActivity() {
         b.btnQuayLai.setOnClickListener { finish() }
 
         b.btnGuiMinhChung.setOnClickListener {
+            val dbHelper = LocalDatabaseHelper(this)
+            val username = SessionManager.getUser(this)
+            val tenQuest = intent.getStringExtra("TEN_QUEST") ?: "Workshop Android Cơ Bản & Di Động"
+            dbHelper.dangKyHoatDong(username, "#$maQuest", tenQuest, "Ban tổ chức", 50, 5, "Đã tham gia")
             Toast.makeText(this, "Nộp minh chứng thành công cho $maQuest (+50 XP)", Toast.LENGTH_SHORT).show()
             val intent = Intent(this, ManHinhNopMinhChungThanhCongActivity::class.java)
-            intent.putExtra("MA_DON", "MC-2024-8902")
+            intent.putExtra("MA_DON", "MC-${maQuest}")
+            intent.putExtra("TEN_QUEST", tenQuest)
             startActivity(intent)
         }
     }
@@ -62,7 +67,7 @@ class ManHinhNopMinhChungActivity : AppCompatActivity() {
             val db = dbHelper.readableDatabase
 
             val cursor = db.rawQuery(
-                "SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE QuestCode LIKE ? OR QuestCode = '#QUEST-204' LIMIT 1",
+                "SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE QuestCode LIKE ? LIMIT 1",
                 arrayOf("%$maQuest%")
             )
 
@@ -83,7 +88,9 @@ class ManHinhNopMinhChungActivity : AppCompatActivity() {
                 b.tvDeadline.text = "Hạn: 23:59 hôm nay"
                 b.tvImageCount.text = "2/3 ảnh"
                 b.tvLocationStatus.text = "✔ Đã khớp vị trí"
-                b.tvLocationInfo.text = "14:25, 17/10 • Sai số ±8m"
+                val now = java.util.Date()
+                val sdfLoc = java.text.SimpleDateFormat("HH:mm, dd/MM", java.util.Locale.getDefault())
+                b.tvLocationInfo.text = "${sdfLoc.format(now)} • Sai số ±8m"
                 b.btnGuiMinhChung.text = "Nộp Minh Chứng (+$xp XP)"
             }
             cursor.close()

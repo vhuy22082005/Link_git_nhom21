@@ -13,6 +13,7 @@ import com.example.apphotngsinhvin.databinding.ManHinhXacNhanDoiQuaBinding
 class ManHinhXacNhanDoiQuaActivity : AppCompatActivity() {
 
     private lateinit var b: ManHinhXacNhanDoiQuaBinding
+    private var selectedDiaDiem = "Tại Campus • Văn phòng Đoàn - A1"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,11 +30,63 @@ class ManHinhXacNhanDoiQuaActivity : AppCompatActivity() {
         val tenQua = intent.getStringExtra("TEN_QUA") ?: "Áo Polo Campus Quest"
         b.tvTenQua.text = tenQua
 
-        if (tenQua.contains("Bình", true)) {
-            b.imgHinhQua.setImageResource(R.drawable.img_binh_giu_nhiet)
-            b.tvXpCanDoi.text = "-800 XP"
-            b.tvXpConLai.text = "Còn lại: 650 XP"
+        val dbHelper = LocalDatabaseHelper(this)
+        val db = dbHelper.readableDatabase
+        val username = SessionManager.getUser(this)
+        var userXP = 1500
+        val uCursor = db.rawQuery("SELECT TotalXP FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = ?", arrayOf(username))
+        if (uCursor.moveToFirst()) {
+            userXP = uCursor.getInt(0)
         }
+        uCursor.close()
+
+        val xpCost: Int
+        when {
+            tenQua.contains("Bình", true) -> {
+                b.imgHinhQua.setImageResource(R.drawable.img_binh_giu_nhiet)
+                b.tvMoTaQua.text = "Inox 304 giữ nhiệt 12h, Khắc tên"
+                xpCost = 800
+            }
+            tenQua.contains("Highlands", true) -> {
+                b.imgHinhQua.setImageResource(R.drawable.img_cafe_highlands)
+                b.tvMoTaQua.text = "Voucher đồ uống • Áp dụng toàn quốc"
+                xpCost = 200
+            }
+            tenQua.contains("KFC", true) -> {
+                b.imgHinhQua.setImageResource(R.drawable.img_kfc_chicken)
+                b.tvMoTaQua.text = "Áp dụng tại tất cả cửa hàng KFC"
+                xpCost = 300
+            }
+            tenQua.contains("Balo", true) -> {
+                b.imgHinhQua.setImageResource(R.drawable.img_balo_campus)
+                b.tvMoTaQua.text = "Balo chống nước, ngăn laptop 15.6 inch"
+                xpCost = 1500
+            }
+            tenQua.contains("CGV", true) -> {
+                b.imgHinhQua.setImageResource(R.drawable.img_cgv_ticket)
+                b.tvMoTaQua.text = "Vé 3D • Tất cả các rạp toàn quốc"
+                xpCost = 350
+            }
+            else -> {
+                b.imgHinhQua.setImageResource(R.drawable.img_ao_polo)
+                b.tvMoTaQua.text = "Vải cotton cao cấp, Màu Navy • Phiên bản kỷ niệm"
+                xpCost = 1200
+            }
+        }
+
+        b.tvDiemHienTai.text = "$userXP XP"
+        b.tvXpCanDoi.text = "-$xpCost XP"
+        b.tvXpConLai.text = "Còn lại: ${userXP - xpCost} XP"
+
+        // Chỉ hiện chọn kích cỡ cho Áo Polo
+        val showSize = tenQua.contains("Áo", true)
+        b.layoutKichCoHeader.visibility = if (showSize) android.view.View.VISIBLE else android.view.View.GONE
+        b.rvKichCo.visibility = if (showSize) android.view.View.VISIBLE else android.view.View.GONE
+
+        // Ẩn phương thức nhận cho E-Voucher (Highlands, KFC, CGV)
+        val isVoucher = tenQua.contains("Highlands", true) || tenQua.contains("KFC", true) || tenQua.contains("CGV", true)
+        b.layoutPhuongThucHeader.visibility = if (isVoucher) android.view.View.GONE else android.view.View.VISIBLE
+        b.rvPhuongThucNhan.visibility = if (isVoucher) android.view.View.GONE else android.view.View.VISIBLE
 
         b.btnQuayLai.setOnClickListener {
             finish()
@@ -88,10 +141,17 @@ class ManHinhXacNhanDoiQuaActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            val wDb = dbHelper.writableDatabase
+            wDb.execSQL("UPDATE ${LocalDatabaseHelper.TABLE_USERS} SET TotalXP = MAX(0, TotalXP - ?) WHERE Username = ?", arrayOf(xpCost, username))
+            wDb.execSQL("UPDATE ${LocalDatabaseHelper.TABLE_REWARDS} SET StockQuantity = MAX(0, StockQuantity - 1) WHERE RewardName = ?", arrayOf(tenQua))
+            dbHelper.luuLichSuDoiQua(username, tenQua, xpCost, "Chờ nhận")
             Toast.makeText(this, "Mã SMS sẽ được gửi về SĐT: $sdt", Toast.LENGTH_SHORT).show()
             val intent = Intent(this, ManHinhDoiQuaThanhCongActivity::class.java)
             intent.putExtra("TEN_QUA", tenQua)
             intent.putExtra("SO_DIEN_THOAI", sdt)
+            intent.putExtra("XP_COST", xpCost)
+            intent.putExtra("USER_XP_REMAINING", (userXP - xpCost).coerceAtLeast(0))
+            intent.putExtra("DIA_DIEM_NHAN", selectedDiaDiem)
             startActivity(intent)
         }
     }
@@ -105,6 +165,7 @@ class ManHinhXacNhanDoiQuaActivity : AppCompatActivity() {
 
         b.rvPhuongThucNhan.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         b.rvPhuongThucNhan.adapter = PhuongThucNhanAdapter(dsPhuongThuc) { pt ->
+            selectedDiaDiem = "${pt.ten} • ${pt.moTa}"
             Toast.makeText(this, "Phương thức: ${pt.ten}", Toast.LENGTH_SHORT).show()
         }
     }

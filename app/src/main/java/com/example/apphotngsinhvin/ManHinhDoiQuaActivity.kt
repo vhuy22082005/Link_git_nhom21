@@ -29,27 +29,62 @@ class ManHinhDoiQuaActivity : AppCompatActivity() {
         b.tabThanhTich.setOnClickListener {
             startActivity(Intent(this, ManHinhCaNhanActivity::class.java))
         }
+
+        b.tabDoiQua.setOnClickListener {
+            startActivity(Intent(this, ManHinhLichSuDoiQuaActivity::class.java))
+        }
+
+        b.btnLichSuDoiDauTrang.setOnClickListener {
+            startActivity(Intent(this, ManHinhLichSuDoiQuaActivity::class.java))
+        }
+
+        b.tabTatCa.setOnClickListener { capNhatTabLoc(b.tabTatCa); loadDataTuDatabase("Tất cả") }
+        b.tabVoucher.setOnClickListener { capNhatTabLoc(b.tabVoucher); loadDataTuDatabase("Voucher") }
+        b.tabQuaCampus.setOnClickListener { capNhatTabLoc(b.tabQuaCampus); loadDataTuDatabase("Campus") }
     }
 
-    private fun loadDataTuDatabase() {
+    private fun capNhatTabLoc(selected: android.widget.TextView) {
+        val tabs = listOf(b.tabTatCa, b.tabVoucher, b.tabQuaCampus)
+        for (t in tabs) {
+            if (t == selected) {
+                t.setBackgroundColor(android.graphics.Color.parseColor("#1D4ED8"))
+                t.setTextColor(android.graphics.Color.WHITE)
+            } else {
+                t.setBackgroundColor(android.graphics.Color.parseColor("#F1F5F9"))
+                t.setTextColor(android.graphics.Color.parseColor("#475569"))
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadDataTuDatabase()
+    }
+
+    private fun loadDataTuDatabase(filter: String = "Tất cả") {
         try {
             val dbHelper = LocalDatabaseHelper(this)
             val db = dbHelper.readableDatabase
 
             // 1. User Info
-            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = '2024CQ089'", null)
+            val username = SessionManager.getUser(this)
+            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = ?", arrayOf(username))
             if (userCursor.moveToFirst()) {
                 val xp = userCursor.getInt(userCursor.getColumnIndexOrThrow("TotalXP"))
                 val level = userCursor.getInt(userCursor.getColumnIndexOrThrow("Level"))
                 b.tvTotalXP.text = "$xp"
                 b.tvAvailableXP.text = "$xp"
-                b.tvUserRoleBadge.text = "CẤP $level • SINH VIÊN"
+                b.tvUserRoleBadge.text = "CẤP 5 • SINH VIÊN"
             }
             userCursor.close()
 
             // 2. Danh sách Quà tặng
             val dsQua = mutableListOf<QuaTang>()
-            val rewardCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_REWARDS}", null)
+            val rewardCursor = when (filter) {
+                "Voucher" -> db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_REWARDS} WHERE Category LIKE '%Voucher%' OR Category LIKE '%Vé%'", null)
+                "Campus" -> db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_REWARDS} WHERE Category LIKE '%Campus%' OR Category LIKE '%Merch%'", null)
+                else -> db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_REWARDS}", null)
+            }
             while (rewardCursor.moveToNext()) {
                 val id = rewardCursor.getLong(rewardCursor.getColumnIndexOrThrow("RewardID"))
                 val name = rewardCursor.getString(rewardCursor.getColumnIndexOrThrow("RewardName"))
@@ -61,8 +96,10 @@ class ManHinhDoiQuaActivity : AppCompatActivity() {
                 val imgRes = when {
                     name.contains("Áo", ignoreCase = true) -> R.drawable.img_ao_polo
                     name.contains("Bình", ignoreCase = true) -> R.drawable.img_binh_giu_nhiet
-                    name.contains("Highlands", ignoreCase = true) -> R.drawable.ic_burger
-                    else -> R.drawable.ic_movie
+                    name.contains("Highlands", ignoreCase = true) -> R.drawable.img_cafe_highlands
+                    name.contains("KFC", ignoreCase = true) -> R.drawable.img_kfc_chicken
+                    name.contains("Balo", ignoreCase = true) -> R.drawable.img_balo_campus
+                    else -> R.drawable.img_cgv_ticket
                 }
                 dsQua.add(QuaTang(id, name, desc, xp, stock, category, imgRes))
             }

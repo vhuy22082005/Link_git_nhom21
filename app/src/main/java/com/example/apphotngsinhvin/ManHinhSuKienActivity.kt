@@ -16,8 +16,19 @@ class ManHinhSuKienActivity : AppCompatActivity() {
         b = ManHinhSuKienBinding.inflate(layoutInflater)
         setContentView(b.root)
 
+        val now = java.util.Date()
+        val sdfThang = java.text.SimpleDateFormat("'Tháng' MM, yyyy", java.util.Locale.getDefault())
+        val sdfNgay = java.text.SimpleDateFormat("dd/MM", java.util.Locale.getDefault())
+        b.tvThangNam.text = sdfThang.format(now)
+        b.tvHomNay.text = "📅 Hôm nay (${sdfNgay.format(now)})"
+
         b.rvSuKien.layoutManager = LinearLayoutManager(this)
         loadDataTuDatabase()
+
+        b.chipTatCa.setOnClickListener { capNhatTabLoc(b.chipTatCa); loadDataTuDatabase("Tất cả") }
+        b.chipHocThuat.setOnClickListener { capNhatTabLoc(b.chipHocThuat); loadDataTuDatabase("Học thuật") }
+        b.chipTinhNguyen.setOnClickListener { capNhatTabLoc(b.chipTinhNguyen); loadDataTuDatabase("Tình nguyện") }
+        b.chipTheThao.setOnClickListener { capNhatTabLoc(b.chipTheThao); loadDataTuDatabase("Thể thao") }
 
         b.tabNhiemVu.setOnClickListener {
             startActivity(Intent(this, ManHinhNhiemVuActivity::class.java))
@@ -32,13 +43,27 @@ class ManHinhSuKienActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadDataTuDatabase() {
+    private fun capNhatTabLoc(selected: android.widget.TextView) {
+        val tabs = listOf(b.chipTatCa, b.chipHocThuat, b.chipTinhNguyen, b.chipTheThao)
+        for (t in tabs) {
+            if (t == selected) {
+                t.setBackgroundColor(android.graphics.Color.parseColor("#1D4ED8"))
+                t.setTextColor(android.graphics.Color.WHITE)
+            } else {
+                t.setBackgroundColor(android.graphics.Color.parseColor("#F1F5F9"))
+                t.setTextColor(android.graphics.Color.parseColor("#475569"))
+            }
+        }
+    }
+
+    private fun loadDataTuDatabase(filter: String = "Tất cả") {
         try {
             val dbHelper = LocalDatabaseHelper(this)
             val db = dbHelper.readableDatabase
 
             // 1. User Info
-            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = '2024CQ089'", null)
+            val username = SessionManager.getUser(this)
+            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = ?", arrayOf(username))
             if (userCursor.moveToFirst()) {
                 val xp = userCursor.getInt(userCursor.getColumnIndexOrThrow("TotalXP"))
                 val level = userCursor.getInt(userCursor.getColumnIndexOrThrow("Level"))
@@ -49,7 +74,11 @@ class ManHinhSuKienActivity : AppCompatActivity() {
 
             // 2. Events từ TABLE_QUESTS
             val dsSuKien = mutableListOf<SuKien>()
-            val questCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS}", null)
+            val questCursor = if (filter == "Tất cả") {
+                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS}", null)
+            } else {
+                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE Category LIKE ?", arrayOf("%$filter%"))
+            }
             var idx = 0
             while (questCursor.moveToNext()) {
                 val id = questCursor.getLong(questCursor.getColumnIndexOrThrow("QuestID"))

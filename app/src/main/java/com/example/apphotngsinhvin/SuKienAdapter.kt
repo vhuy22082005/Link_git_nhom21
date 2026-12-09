@@ -44,7 +44,7 @@ class SuKienAdapter(
         b.tvReward.text = item.rewardText
         b.tvTime.text = item.time
         b.tvLocation.text = item.location
-        b.tvBtnText.text = item.btnText
+        b.tvBtnText.text = "Tham gia ngay"
         b.ivBtnIcon.setImageResource(item.btnIconRes)
 
         if (item.statusBadge.isNotEmpty()) {

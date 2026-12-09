@@ -19,6 +19,16 @@ class ManHinhNopMinhChungThanhCongActivity : AppCompatActivity() {
 
         val maDon = intent.getStringExtra("MA_DON") ?: "#MC-2024-8902"
         b.tvMaDon.text = if (maDon.startsWith("#")) maDon else "#$maDon"
+        val tenQuest = intent.getStringExtra("TEN_QUEST")
+        if (!tenQuest.isNullOrEmpty()) {
+            b.tvQuestTitle.text = tenQuest
+        }
+
+        val now = java.util.Date()
+        val sdfFull = java.text.SimpleDateFormat("HH:mm:ss • dd/MM/yyyy", java.util.Locale.getDefault())
+        val sdfGio = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
+        b.tvThoiGianNop.text = sdfFull.format(now)
+        b.tvHoanTatLuc.text = "Hoàn tất lúc ${sdfGio.format(now)}"
 
         b.btnQuayLai.setOnClickListener { finish() }
 

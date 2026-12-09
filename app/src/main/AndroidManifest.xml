@@ -14,9 +14,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppHoạtĐộngSinhViên">
 
-        <!-- Màn hình chính: Trang Nhiệm vụ  -->
+        <!-- Màn hình Đăng nhập (Khởi động) -->
         <activity
-            android:name=".ManHinhNhiemVuActivity"
+            android:name=".ManHinhDangNhapActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -25,6 +25,36 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Màn hình Đăng ký -->
+        <activity
+            android:name=".ManHinhDangKyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Lịch sử hoạt động -->
+        <activity
+            android:name=".ManHinhLichSuHoatDongActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Lịch sử đổi quà -->
+        <activity
+            android:name=".ManHinhLichSuDoiQuaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Chi tiết Voucher -->
+        <activity
+            android:name=".ManHinhChiTietVoucherActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình chính: Trang Nhiệm vụ  -->
+        <activity
+            android:name=".ManHinhNhiemVuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Màn hình Cá nhân / Thành tích  -->
         <activity
@@ -56,34 +86,9 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Màn hình Tổng quan BCN Khoa -->
-        <activity
-            android:name=".ManHinhTongQuanKhoaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize">
-        </activity>
-
-        <!-- Màn hình Duyệt Minh Chứng Sinh Viên -->
-        <activity
-            android:name=".ManHinhDuyetMinhChungActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
         <!-- Màn hình Sự kiện (sinh viên) -->
         <activity
             android:name=".ManHinhSuKienActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- Màn hình Tạo Nhiệm Vụ Mới (BCN Khoa) -->
-        <activity
-            android:name=".ManHinhTaoNhiemVuActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- Màn hình Sinh Viên Khoa / Bảng xếp hạng -->
-        <activity
-            android:name=".ManHinhSinhVienKhoaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
@@ -96,12 +101,6 @@
         <!-- Màn hình Nộp Minh Chứng Thành Công -->
         <activity
             android:name=".ManHinhNopMinhChungThanhCongActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- Màn hình Duyệt Minh Chứng Thành Công -->
-        <activity
-            android:name=".ManHinhDuyetMinhChungThanhCongActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

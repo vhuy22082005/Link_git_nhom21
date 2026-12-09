@@ -48,22 +48,34 @@ class NhiemVuSinhVienAdapter(
         when {
             q.tenNhiemVu.contains("Android", true) -> {
                 b.ivIcon.setImageResource(R.drawable.ic_code_brackets)
-                b.tvNutAction.text = "Check-in ngay"
-                b.ivNutAction.setImageResource(R.drawable.ic_qr_code)
             }
             q.tenNhiemVu.contains("Hiến máu", true) -> {
                 b.ivIcon.setImageResource(R.drawable.ic_hand_heart)
-                b.tvNutAction.text = "Tham gia ngay"
-                b.ivNutAction.setImageResource(R.drawable.ic_heart_filled)
+            }
+            q.tenNhiemVu.contains("Chạy Bộ", true) -> {
+                b.ivIcon.setImageResource(R.drawable.ic_running_shoe)
+            }
+            q.tenNhiemVu.contains("Việc Làm", true) -> {
+                b.ivIcon.setImageResource(R.drawable.ic_laptop)
             }
             else -> {
                 b.ivIcon.setImageResource(R.drawable.ic_book_open)
-                b.tvNutAction.text = "Quét mã tham gia"
-                b.ivNutAction.setImageResource(R.drawable.ic_qr_code)
             }
         }
+        b.tvNutAction.text = "Tham gia ngay"
+        b.ivNutAction.setImageResource(R.drawable.ic_heart_filled)
 
-        holder.itemView.setOnClickListener { onItemClick(q) }
-        b.btnHanhDong.setOnClickListener { onActionClick(q) }
+        if (q.status == "Đã tham gia") {
+            b.tvNutAction.text = "Đã tham gia"
+            b.btnHanhDong.isEnabled = false
+            b.btnHanhDong.alpha = 0.6f
+            holder.itemView.setOnClickListener(null)
+            b.btnHanhDong.setOnClickListener(null)
+        } else {
+            b.btnHanhDong.isEnabled = true
+            b.btnHanhDong.alpha = 1.0f
+            holder.itemView.setOnClickListener { onItemClick(q) }
+            b.btnHanhDong.setOnClickListener { onActionClick(q) }
+        }
     }
 }

@@ -50,8 +50,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:id="@+id/tvDiemHienTai"
                 android:layout_marginStart="4dp"
-                android:text="1,450 XP"
+                android:text="1,500 XP"
                 android:textColor="#0F172A"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -153,6 +154,7 @@
                             </LinearLayout>
 
                             <TextView
+                                android:id="@+id/tvMoTaQua"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -197,6 +199,7 @@
                 android:orientation="vertical">
 
                 <RelativeLayout
+                    android:id="@+id/layoutPhuongThucHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp">
@@ -315,6 +318,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/layoutKichCoHeader"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -472,7 +476,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="Xác Nhận Đổi Quà (1,200 XP)"
+                android:text="Xác Nhận Đổi Quà"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold" />

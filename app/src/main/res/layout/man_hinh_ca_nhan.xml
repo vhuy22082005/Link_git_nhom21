@@ -239,7 +239,7 @@
                                     android:textColor="#1A56DB"
                                     android:textSize="16sp"
                                     android:textStyle="bold"
-                                    tools:text="1,450" />
+                                    tools:text="1500" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -275,7 +275,7 @@
                                     android:textColor="#15803D"
                                     android:textSize="16sp"
                                     android:textStyle="bold"
-                                    tools:text="18" />
+                                    tools:text="0" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -311,7 +311,7 @@
                                     android:textColor="#B45309"
                                     android:textSize="16sp"
                                     android:textStyle="bold"
-                                    tools:text="#4" />
+                                    tools:text="--" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -355,7 +355,7 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:paddingVertical="10dp"
-                    android:text="Huy hiệu (4/12)"
+                    android:text="Huy hiệu (1/12)"
                     android:textColor="#64748B"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -496,6 +496,52 @@
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <!-- Lịch sử & Tài khoản -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLichSuHoatDong"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#1D4ED8"
+                    android:text="📋 Lịch sử hoạt động đã đăng ký"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLichSuDoiQua"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="#0EA5E9"
+                    android:text="🎁 Lịch sử đổi quà"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDangXuat"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="#EF4444"
+                    android:text="Đăng xuất tài khoản"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp" />
             </LinearLayout>
 
         </LinearLayout>

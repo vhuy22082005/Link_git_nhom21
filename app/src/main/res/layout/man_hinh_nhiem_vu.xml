@@ -271,6 +271,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/tabTatCa"
                             android:paddingHorizontal="14dp"
                             android:paddingVertical="7dp"
                             android:text="Tất cả Quests"
@@ -291,6 +292,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/tabHocThuat"
                             android:paddingHorizontal="14dp"
                             android:paddingVertical="7dp"
                             android:text="Học thuật &amp; IT"
@@ -310,6 +312,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/tabTinhNguyen"
                             android:paddingHorizontal="14dp"
                             android:paddingVertical="7dp"
                             android:text="Tình nguyện"
@@ -329,6 +332,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/tabTheThao"
                             android:paddingHorizontal="14dp"
                             android:paddingVertical="7dp"
                             android:text="Thể thao"
@@ -349,6 +353,8 @@
                 android:textStyle="bold" />
 
             <!-- Danh sách Nhiệm vụ Động (RecyclerView) -->
+
+            <!-- Label Tĩnh Bảng Xếp Hạng -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvNhiemVu"
                 android:layout_width="match_parent"
@@ -356,7 +362,6 @@
                 android:layout_marginTop="10dp"
                 android:nestedScrollingEnabled="false" />
 
-            <!-- Label Tĩnh Bảng Xếp Hạng -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

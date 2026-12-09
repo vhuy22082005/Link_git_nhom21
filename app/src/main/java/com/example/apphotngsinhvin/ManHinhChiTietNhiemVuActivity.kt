@@ -21,8 +21,20 @@ class ManHinhChiTietNhiemVuActivity : AppCompatActivity() {
         b.btnQuayLai.setOnClickListener { finish() }
 
         b.btnDiemDanhNgay.setOnClickListener {
+            val dbHelper = LocalDatabaseHelper(this)
+            val username = SessionManager.getUser(this)
+            val code = b.tvQuestCode.text.toString().ifEmpty { "#QUEST-204" }
+            val title = b.tvQuestTitle.text.toString().ifEmpty { tenQuest }
+            val org = b.tvOrganizer.text.toString().replace("👥 ", "")
+            if (dbHelper.daDangKyHoatDong(username, code)) {
+                Toast.makeText(this, "Hoạt động này bạn đã đăng ký rồi!", Toast.LENGTH_SHORT).show()
+            } else {
+                dbHelper.dangKyHoatDong(username, code, title, org, 50, 5, "Đã đăng ký")
+                Toast.makeText(this, "Đã đăng ký hoạt động thành công!", Toast.LENGTH_SHORT).show()
+            }
             val intent = Intent(this, ManHinhNopMinhChungActivity::class.java)
-            intent.putExtra("MA_QUEST", "QUEST-204")
+            intent.putExtra("MA_QUEST", code.replace("#", ""))
+            intent.putExtra("TEN_QUEST", title)
             startActivity(intent)
         }
     }
@@ -33,7 +45,8 @@ class ManHinhChiTietNhiemVuActivity : AppCompatActivity() {
             val db = dbHelper.readableDatabase
 
             // 1. Tải User XP
-            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = '2024CQ089'", null)
+            val username = SessionManager.getUser(this)
+            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = ?", arrayOf(username))
             if (userCursor.moveToFirst()) {
                 val xp = userCursor.getInt(userCursor.getColumnIndexOrThrow("TotalXP"))
                 b.tvUserTotalXP.text = "$xp"
@@ -41,10 +54,12 @@ class ManHinhChiTietNhiemVuActivity : AppCompatActivity() {
             userCursor.close()
 
             // 2. Tải Quest Detail
-            val questCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE Title LIKE ? OR QuestCode = '#QUEST-204' LIMIT 1", arrayOf("%$tenQuest%"))
+            val questCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE Title LIKE ? LIMIT 1", arrayOf("%$tenQuest%"))
             if (questCursor.moveToFirst()) {
                 val code = questCursor.getString(questCursor.getColumnIndexOrThrow("QuestCode"))
                 val title = questCursor.getString(questCursor.getColumnIndexOrThrow("Title"))
+                val descIdx = questCursor.getColumnIndex("Description")
+                val desc = if (descIdx != -1) questCursor.getString(descIdx) else "Tham gia hoạt động và nộp minh chứng đúng thời hạn."
                 val category = questCursor.getString(questCursor.getColumnIndexOrThrow("Category"))
                 val organizer = questCursor.getString(questCursor.getColumnIndexOrThrow("Organizer"))
                 val xp = questCursor.getInt(questCursor.getColumnIndexOrThrow("RewardXP"))
@@ -54,6 +69,18 @@ class ManHinhChiTietNhiemVuActivity : AppCompatActivity() {
 
                 b.tvQuestCode.text = code
                 b.tvQuestTitle.text = title
+                val dsNoiDung = listOf(
+                    NoiDungNhiemVu("Chủ đề & Nội dung nhiệm vụ", desc),
+                    NoiDungNhiemVu("Yêu cầu thực hiện", "Có mặt tại $location đúng giờ ($time), tham gia đầy đủ nội dung chương trình và quét mã QR hoặc nộp ảnh minh chứng.")
+                )
+                b.rvNoiDungNhiemVu.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
+                b.rvNoiDungNhiemVu.adapter = NoiDungNhiemVuAdapter(dsNoiDung)
+
+                b.cardDienGia.visibility = if (title.contains("Workshop", true) || title.contains("Ngày Hội", true)) {
+                    android.view.View.VISIBLE
+                } else {
+                    android.view.View.GONE
+                }
                 b.tvCategory.text = "● ${category.uppercase()}"
                 b.tvOrganizer.text = "👥 $organizer"
                 b.tvRewardXP.text = "⭐ +$xp"

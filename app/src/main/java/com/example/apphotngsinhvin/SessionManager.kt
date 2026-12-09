@@ -1,0 +1,23 @@
+package com.example.apphotngsinhvin
+
+import android.content.Context
+
+object SessionManager {
+    private const val PREF_NAME = "CampusQuestSession"
+    private const val KEY_USERNAME = "logged_in_username"
+
+    fun saveUser(context: Context, username: String) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_USERNAME, username).apply()
+    }
+
+    fun getUser(context: Context): String {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        return prefs.getString(KEY_USERNAME, "2024CQ089") ?: "2024CQ089"
+    }
+
+    fun logout(context: Context) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit().remove(KEY_USERNAME).apply()
+    }
+}

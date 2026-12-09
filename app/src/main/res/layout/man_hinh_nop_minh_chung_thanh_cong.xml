@@ -367,6 +367,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
                             android:layout_weight="1"
+                            android:id="@+id/tvThoiGianNop"
                             android:text="14:30 • 17/10/2024"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
@@ -421,6 +422,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/tvHoanTatLuc"
                                 android:text="Hoàn tất lúc 14:30"
                                 android:textColor="#15803D"
                                 android:textSize="11sp" />

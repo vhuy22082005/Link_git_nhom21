@@ -19,6 +19,11 @@ class ManHinhNhiemVuActivity : AppCompatActivity() {
         loadDataTuDatabase()
 
         b.btnDiemDanh.setOnClickListener {
+            val username = SessionManager.getUser(this)
+            val dbHelper = LocalDatabaseHelper(this)
+            val db = dbHelper.writableDatabase
+            db.execSQL("UPDATE ${LocalDatabaseHelper.TABLE_USERS} SET TotalXP = TotalXP + 10 WHERE Username = ?", arrayOf(username))
+            loadDataTuDatabase()
             Toast.makeText(this, "Điểm danh thành công! +10 XP", Toast.LENGTH_SHORT).show()
         }
 
@@ -33,15 +38,48 @@ class ManHinhNhiemVuActivity : AppCompatActivity() {
         b.tabSuKien.setOnClickListener {
             startActivity(Intent(this, ManHinhSuKienActivity::class.java))
         }
+
+        b.imgAvatarUser.setOnClickListener { view ->
+            val popup = android.widget.PopupMenu(this, view)
+            popup.menu.add("Xem thành tích")
+            popup.setOnMenuItemClickListener {
+                startActivity(Intent(this, ManHinhCaNhanActivity::class.java))
+                true
+            }
+            popup.show()
+        }
+        b.tabTatCa.setOnClickListener { capNhatTabLoc(b.tabTatCa); loadDataTuDatabase("Tất cả") }
+        b.tabHocThuat.setOnClickListener { capNhatTabLoc(b.tabHocThuat); loadDataTuDatabase("Học thuật") }
+        b.tabTinhNguyen.setOnClickListener { capNhatTabLoc(b.tabTinhNguyen); loadDataTuDatabase("Tình nguyện") }
+        b.tabTheThao.setOnClickListener { capNhatTabLoc(b.tabTheThao); loadDataTuDatabase("Thể thao") }
     }
 
-    private fun loadDataTuDatabase() {
+    private fun capNhatTabLoc(selected: android.widget.TextView) {
+        val tabs = listOf(b.tabTatCa, b.tabHocThuat, b.tabTinhNguyen, b.tabTheThao)
+        for (t in tabs) {
+            if (t == selected) {
+                t.setBackgroundColor(android.graphics.Color.parseColor("#1D4ED8"))
+                t.setTextColor(android.graphics.Color.WHITE)
+            } else {
+                t.setBackgroundColor(android.graphics.Color.parseColor("#F1F5F9"))
+                t.setTextColor(android.graphics.Color.parseColor("#475569"))
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadDataTuDatabase()
+    }
+
+    private fun loadDataTuDatabase(filter: String = "Tất cả") {
         try {
             val dbHelper = LocalDatabaseHelper(this)
             val db = dbHelper.readableDatabase
 
-            // 1. Tải thông tin Người dùng (User 1)
-            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = '2024CQ089'", null)
+            // 1. Tải thông tin Người dùng hiện tại
+            val username = SessionManager.getUser(this)
+            val userCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_USERS} WHERE Username = ?", arrayOf(username))
             if (userCursor.moveToFirst()) {
                 val name = userCursor.getString(userCursor.getColumnIndexOrThrow("FullName"))
                 val mssv = userCursor.getString(userCursor.getColumnIndexOrThrow("Class"))
@@ -52,21 +90,27 @@ class ManHinhNhiemVuActivity : AppCompatActivity() {
                 b.tvGreetingName.text = "Chào ${name.split(" ").last()}! 👋"
                 b.tvUserInfo.text = "$mssv • $faculty"
                 b.tvTotalXP.text = "$xp XP"
-                b.tvLevel.text = "LV $level"
-                b.tvUserRankTitle.text = "Cấp $level: Sinh Viên Tích Cực"
+                b.tvLevel.text = "LV 5"
+                b.tvUserRankTitle.text = "Cấp 5: Sinh Viên Tích Cực"
                 b.tvXpProgress.text = "$xp / 2,000 XP"
                 b.pbXpProgress.progress = xp
             }
             userCursor.close()
 
             // 2. Tải danh sách Nhiệm vụ động qua RecyclerView
-            val questCursor = db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS}", null)
+            val questCursor = if (filter == "Tất cả") {
+                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS}", null)
+            } else {
+                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE Category LIKE ?", arrayOf("%$filter%"))
+            }
             val dsNhiemVu = mutableListOf<NhiemVuSinhVien>()
             while (questCursor.moveToNext()) {
+                val qCode = questCursor.getString(questCursor.getColumnIndexOrThrow("QuestCode"))
+                val qStatus = if (dbHelper.daThamGiaHoatDong(username, qCode)) "Đã tham gia" else questCursor.getString(questCursor.getColumnIndexOrThrow("Status"))
                 dsNhiemVu.add(
                     NhiemVuSinhVien(
                         id = questCursor.getLong(questCursor.getColumnIndexOrThrow("QuestID")),
-                        maQuest = questCursor.getString(questCursor.getColumnIndexOrThrow("QuestCode")),
+                        maQuest = qCode,
                         tenNhiemVu = questCursor.getString(questCursor.getColumnIndexOrThrow("Title")),
                         organizer = questCursor.getString(questCursor.getColumnIndexOrThrow("Organizer")),
                         rewardXP = questCursor.getInt(questCursor.getColumnIndexOrThrow("RewardXP")),
@@ -74,7 +118,7 @@ class ManHinhNhiemVuActivity : AppCompatActivity() {
                         startTime = questCursor.getString(questCursor.getColumnIndexOrThrow("StartTime")),
                         location = questCursor.getString(questCursor.getColumnIndexOrThrow("Location")),
                         category = questCursor.getString(questCursor.getColumnIndexOrThrow("Category")),
-                        status = questCursor.getString(questCursor.getColumnIndexOrThrow("Status"))
+                        status = qStatus
                     )
                 )
             }
