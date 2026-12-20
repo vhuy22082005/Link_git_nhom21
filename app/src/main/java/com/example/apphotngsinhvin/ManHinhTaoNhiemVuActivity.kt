@@ -9,6 +9,7 @@ import com.example.apphotngsinhvin.databinding.ManHinhTaoNhiemVuBinding
 class ManHinhTaoNhiemVuActivity : AppCompatActivity() {
 
     private lateinit var b: ManHinhTaoNhiemVuBinding
+    private var loaiHoatDongChon = "Học thuật"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,14 +30,14 @@ class ManHinhTaoNhiemVuActivity : AppCompatActivity() {
             val cv = android.content.ContentValues().apply {
                 put("QuestCode", "Q-${System.currentTimeMillis() % 1000}")
                 put("Title", tenHienThi)
-                put("Description", "")
-                put("Category", "Khoa CNTT")
+                put("Description", "Nhiệm vụ do Ban Chủ Nhiệm Khoa phát hành. Sinh viên tham gia đúng giờ và nộp minh chứng để nhận điểm thưởng.")
+                put("Category", loaiHoatDongChon)
                 put("Organizer", "Khoa CNTT")
                 put("RewardXP", xp)
                 put("RewardTrainingPoints", drl)
                 put("StartTime", "Hôm nay")
                 put("Location", "Hội trường")
-                put("Status", "OPEN")
+                put("Status", "DangMoDangKy")
             }
             db.insert(LocalDatabaseHelper.TABLE_QUESTS, null, cv)
             db.close()
@@ -62,6 +63,7 @@ class ManHinhTaoNhiemVuActivity : AppCompatActivity() {
 
         b.rvLoaiHoatDong.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         b.rvLoaiHoatDong.adapter = LoaiHoatDongAdapter(dsLoai) { loai ->
+            loaiHoatDongChon = loai.tenLoai
             Toast.makeText(this, "Đã chọn loại: ${loai.tenLoai}", Toast.LENGTH_SHORT).show()
         }
     }

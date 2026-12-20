@@ -12,8 +12,11 @@ class ManHinhDangNhapActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        SessionManager.logout(this)
-        deleteDatabase("CampusQuestLocal.db")
+        if (!LocalDatabaseHelper.daResetKhoiDong) {
+            LocalDatabaseHelper.daResetKhoiDong = true
+            SessionManager.logout(this)
+            deleteDatabase("CampusQuestLocal.db")
+        }
         b = ManHinhDangNhapBinding.inflate(layoutInflater)
         setContentView(b.root)
 
@@ -39,6 +42,13 @@ class ManHinhDangNhapActivity : AppCompatActivity() {
 
         b.tvChuyenDangKy.setOnClickListener {
             startActivity(Intent(this, ManHinhDangKyActivity::class.java))
+        }
+
+        b.tabChuNhiemKhoa.setOnClickListener {
+            startActivity(Intent(this, ManHinhDangNhapKhoaActivity::class.java))
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+            finish()
         }
     }
 }

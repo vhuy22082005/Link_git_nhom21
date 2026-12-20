@@ -433,14 +433,13 @@
                                     android:layout_marginTop="2dp"
                                     android:textColor="#0F172A"
                                     android:textSize="11sp"
-                                    android:textStyle="bold"
                                     tools:text="Học hỏi" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
+            
             <!-- Thời gian & Địa điểm Động -->
             <LinearLayout
                 android:layout_width="match_parent"

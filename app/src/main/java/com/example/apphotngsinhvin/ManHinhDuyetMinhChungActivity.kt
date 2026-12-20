@@ -31,11 +31,7 @@ class ManHinhDuyetMinhChungActivity : AppCompatActivity() {
         b.btnDuyetTatCa.setOnClickListener {
             Toast.makeText(this, "Đã duyệt cả 28 hồ sơ!", Toast.LENGTH_SHORT).show()
         }
-
-        b.btnQuetQR.setOnClickListener {
-            Toast.makeText(this, "Mở máy quét QR Thẻ SV...", Toast.LENGTH_SHORT).show()
-        }
-
+        
         b.btnRefresh.setOnClickListener {
             Toast.makeText(this, "Đang làm mới danh sách...", Toast.LENGTH_SHORT).show()
         }

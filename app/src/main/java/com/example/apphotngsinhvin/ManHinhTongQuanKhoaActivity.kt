@@ -12,10 +12,6 @@ import com.example.apphotngsinhvin.databinding.ManHinhTongQuanKhoaBinding
 
 class ManHinhTongQuanKhoaActivity : AppCompatActivity() {
 
-    companion object {
-        private var daResetKhoiDong = false
-    }
-
     private lateinit var b: ManHinhTongQuanKhoaBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +21,19 @@ class ManHinhTongQuanKhoaActivity : AppCompatActivity() {
 
         caiDatBottomNav()
         khoiTaoDanhSachQuest()
+
+        b.flAvatar.setOnClickListener { view ->
+            val popup = android.widget.PopupMenu(this, view)
+            popup.menu.add("Đăng xuất / Đổi vai trò")
+            popup.setOnMenuItemClickListener {
+                val intent = Intent(this, ManHinhDangNhapKhoaActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                finish()
+                true
+            }
+            popup.show()
+        }
 
         b.btnNapQuy.setOnClickListener { Toast.makeText(this, "Mở màn hình Nạp quỹ điểm...", Toast.LENGTH_SHORT).show() }
         b.btnXuatBaoCao.setOnClickListener { Toast.makeText(this, "Đang xuất báo cáo...", Toast.LENGTH_SHORT).show() }
@@ -67,12 +76,6 @@ class ManHinhTongQuanKhoaActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!daResetKhoiDong) {
-            daResetKhoiDong = true
-            val dbWrite = LocalDatabaseHelper(this).writableDatabase
-            dbWrite.delete(LocalDatabaseHelper.TABLE_QUESTS, "QuestID > 5", null)
-            dbWrite.close()
-        }
         khoiTaoDanhSachQuest()
     }
 

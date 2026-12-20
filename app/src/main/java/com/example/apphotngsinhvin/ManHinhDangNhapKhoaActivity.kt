@@ -12,12 +12,13 @@ class ManHinhDangNhapKhoaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!LocalDatabaseHelper.daResetKhoiDong) {
+            LocalDatabaseHelper.daResetKhoiDong = true
+            SessionManager.logout(this)
+            deleteDatabase("CampusQuestLocal.db")
+        }
         b = ManHinhDangNhapKhoaBinding.inflate(layoutInflater)
         setContentView(b.root)
-
-        val db = LocalDatabaseHelper(this).writableDatabase
-        db.delete(LocalDatabaseHelper.TABLE_QUESTS, "QuestID > 5", null)
-        db.close()
 
         b.btnDangNhapKhoa.setOnClickListener {
             val maKhoa = b.edtMaKhoa.text.toString().trim()
@@ -32,6 +33,13 @@ class ManHinhDangNhapKhoaActivity : AppCompatActivity() {
 
         b.tvChuyenDangKyKhoa.setOnClickListener {
             startActivity(Intent(this, ManHinhDangKyKhoaActivity::class.java))
+        }
+
+        b.tabSinhVien.setOnClickListener {
+            startActivity(Intent(this, ManHinhDangNhapActivity::class.java))
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+            finish()
         }
     }
 }
