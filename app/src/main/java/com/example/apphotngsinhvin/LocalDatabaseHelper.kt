@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper
 class LocalDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 
     companion object {
+        var daResetKhoiDong = false
         private const val DATABASE_NAME = "CampusQuestLocal.db"
         private const val DATABASE_VERSION = 6
 
@@ -273,48 +274,6 @@ class LocalDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
         db.insert(TABLE_REWARDS, null, reward4)
         db.insert(TABLE_REWARDS, null, reward5)
         db.insert(TABLE_REWARDS, null, reward6)
-
-        // Dữ liệu mẫu Lịch sử hoạt động
-        val reg1 = ContentValues().apply {
-            put("Username", "2024CQ089")
-            put("QuestCode", "#QUEST-101")
-            put("QuestTitle", "Hiến Máu Nhân Đạo Sắc Hồng")
-            put("Organizer", "Đoàn Thanh Niên • Hội Sinh Viên")
-            put("RewardXP", 100)
-            put("RewardDRL", 10)
-            put("Status", "Đã tham gia")
-            put("RegisteredAt", "20/11/2026 08:15")
-        }
-        val reg2 = ContentValues().apply {
-            put("Username", "2024CQ089")
-            put("QuestCode", "#QUEST-103")
-            put("QuestTitle", "Đọc Sách Tại Thư Viện")
-            put("Organizer", "Trung Tâm Thông Tin Thư Viện")
-            put("RewardXP", 30)
-            put("RewardDRL", 3)
-            put("Status", "Đã đăng ký")
-            put("RegisteredAt", "28/11/2026 09:30")
-        }
-        db.insert(TABLE_REGISTRATIONS, null, reg1)
-        db.insert(TABLE_REGISTRATIONS, null, reg2)
-
-        // Dữ liệu mẫu Lịch sử đổi quà
-        val hist1 = ContentValues().apply {
-            put("Username", "2024CQ089")
-            put("RewardName", "Highlands 30K")
-            put("XPCost", 200)
-            put("Status", "Đã nhận quà")
-            put("RedeemedAt", "15/11/2026 14:20")
-        }
-        val hist2 = ContentValues().apply {
-            put("Username", "2024CQ089")
-            put("RewardName", "Bình Giữ Nhiệt")
-            put("XPCost", 800)
-            put("Status", "Chờ nhận")
-            put("RedeemedAt", "27/11/2026 16:05")
-        }
-        db.insert(TABLE_REWARD_HISTORY, null, hist1)
-        db.insert(TABLE_REWARD_HISTORY, null, hist2)
     }
 
     fun kiemTraDangNhap(username: String, password: String): Boolean {

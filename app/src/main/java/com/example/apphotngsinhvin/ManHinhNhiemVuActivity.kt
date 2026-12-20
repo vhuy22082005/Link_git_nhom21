@@ -98,10 +98,11 @@ class ManHinhNhiemVuActivity : AppCompatActivity() {
             userCursor.close()
 
             // 2. Tải danh sách Nhiệm vụ động qua RecyclerView
+            val orderClause = "ORDER BY CASE WHEN QuestID > 5 THEN 0 ELSE 1 END, CASE WHEN QuestID > 5 THEN -QuestID ELSE QuestID END ASC"
             val questCursor = if (filter == "Tất cả") {
-                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS}", null)
+                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} $orderClause", null)
             } else {
-                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE Category LIKE ?", arrayOf("%$filter%"))
+                db.rawQuery("SELECT * FROM ${LocalDatabaseHelper.TABLE_QUESTS} WHERE Category LIKE ? $orderClause", arrayOf("%$filter%"))
             }
             val dsNhiemVu = mutableListOf<NhiemVuSinhVien>()
             while (questCursor.moveToNext()) {
