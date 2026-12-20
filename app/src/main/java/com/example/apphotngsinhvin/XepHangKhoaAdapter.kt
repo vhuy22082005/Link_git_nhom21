@@ -17,11 +17,11 @@ data class SinhVienKhoa(
     val drl: Int
 )
 
-class SinhVienKhoaAdapter(
+class XepHangKhoaAdapter(
     private val dsSinhVien: List<SinhVienKhoa>,
     private val onCongDiemClick: (SinhVienKhoa) -> Unit,
     private val onItemClick: (SinhVienKhoa) -> Unit
-) : RecyclerView.Adapter<SinhVienKhoaAdapter.VH>() {
+) : RecyclerView.Adapter<XepHangKhoaAdapter.VH>() {
 
     class VH(val b: ItemSinhVienKhoaBinding) : RecyclerView.ViewHolder(b.root)
 

@@ -126,14 +126,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ManHinhNhiemVuKhoaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ManHinhSinhVienKhoaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".ManHinhXepHangKhoaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -29,7 +29,7 @@ class ManHinhDuyetMinhChungActivity : AppCompatActivity() {
         b.bannerThanhCong.setOnClickListener { b.bannerThanhCong.visibility = View.GONE }
 
         b.btnDuyetTatCa.setOnClickListener {
-            Toast.makeText(this, "Đã duyệt cả 28 hồ sơ!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Đã duyệt cả 3 hồ sơ!", Toast.LENGTH_SHORT).show()
         }
         
         b.btnRefresh.setOnClickListener {
@@ -52,11 +52,11 @@ class ManHinhDuyetMinhChungActivity : AppCompatActivity() {
             startActivity(Intent(this, ManHinhTaoNhiemVuActivity::class.java))
         }
         b.bottomNav.tabSinhVien.setOnClickListener {
-            startActivity(Intent(this, ManHinhSinhVienKhoaActivity::class.java).apply {
+            startActivity(Intent(this, ManHinhXepHangKhoaActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             })
         }
-        b.bottomNav.tabBaoCao.setOnClickListener { startActivity(Intent(this, ManHinhSinhVienKhoaActivity::class.java)) }
+        b.bottomNav.tabBaoCao.setOnClickListener { startActivity(Intent(this, ManHinhXepHangKhoaActivity::class.java)) }
     }
 
     private fun khoiTaoDanhSachMinhChung() {

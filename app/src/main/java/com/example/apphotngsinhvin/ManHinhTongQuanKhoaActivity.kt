@@ -67,11 +67,11 @@ class ManHinhTongQuanKhoaActivity : AppCompatActivity() {
             startActivity(Intent(this, ManHinhTaoNhiemVuActivity::class.java))
         }
         b.bottomNav.tabSinhVien.setOnClickListener {
-            startActivity(Intent(this, ManHinhSinhVienKhoaActivity::class.java).apply {
+            startActivity(Intent(this, ManHinhXepHangKhoaActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             })
         }
-        b.bottomNav.tabBaoCao.setOnClickListener { startActivity(Intent(this, ManHinhSinhVienKhoaActivity::class.java)) }
+        b.bottomNav.tabBaoCao.setOnClickListener { startActivity(Intent(this, ManHinhXepHangKhoaActivity::class.java)) }
     }
 
     override fun onResume() {
