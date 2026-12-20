@@ -45,6 +45,13 @@ class ManHinhSinhVienKhoaActivity : AppCompatActivity() {
         b.btnGuiThongBao.setOnClickListener {
             Toast.makeText(this, "Đã gửi thông báo khích lệ", Toast.LENGTH_SHORT).show()
         }
+
+        b.btnDangXuatKhoa.setOnClickListener {
+            val intent = Intent(this, ManHinhDangNhapKhoaActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
+        }
     }
 
     private fun loadDataTuDatabase() {
